@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Coafor.Mobile/Coafor.Mobile.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
