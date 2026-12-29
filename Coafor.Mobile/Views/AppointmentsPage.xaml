@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Coafor.Mobile.Models"
+             x:Class="Coafor.Mobile.Views.AppointmentsPage"
+             Title="Programări"
+             BackgroundColor="#F7F3ED">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="15">
+
+        <Label Text="Programări"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#292522" />
+
+        <Button Grid.Row="1"
+                Text="+ Adaugă programare"
+                BackgroundColor="#A68A70"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnAddClicked" />
+
+        <CollectionView Grid.Row="2"
+                        x:Name="AppointmentsCollectionView"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="Nu există programări de afișat."
+                       TextColor="#292522"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Appointment">
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E5DDD4"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="15"
+                            Margin="0,5">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label Text="{Binding AppointmentDate, StringFormat='Data: {0:dd.MM.yyyy HH:mm}'}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding ClientID, StringFormat='Client: {0}'}"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding EmployeeID, StringFormat='Angajat: {0}'}"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding ServiceID, StringFormat='Serviciu: {0}'}"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding Status, StringFormat='Status: {0}'}"
+                                   FontAttributes="Bold"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding Notes}"
+                                   TextColor="#292522" />
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="10">
+
+                                <Button Text="Modifică"
+                                        BackgroundColor="#A68A70"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditClicked" />
+
+                                <Button Grid.Column="1"
+                                        Text="Șterge"
+                                        BackgroundColor="#A64B4B"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteClicked" />
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

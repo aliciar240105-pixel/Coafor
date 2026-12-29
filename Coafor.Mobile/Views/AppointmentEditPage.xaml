@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.AppointmentEditPage"
+             Title="Date programare"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label x:Name="TitleLabel"
+                   Text="Adaugă programare"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#292522" />
+
+            <Label Text="Client"
+                   TextColor="#292522" />
+
+            <Picker x:Name="ClientPicker"
+                    Title="Selectează clientul"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Angajat"
+                   TextColor="#292522" />
+
+            <Picker x:Name="EmployeePicker"
+                    Title="Selectează angajatul"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Serviciu"
+                   TextColor="#292522" />
+
+            <Picker x:Name="ServicePicker"
+                    Title="Selectează serviciul"
+                    ItemDisplayBinding="{Binding Name}"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Data programării"
+                   TextColor="#292522" />
+
+            <DatePicker x:Name="AppointmentDatePicker"
+                        Format="dd.MM.yyyy"
+                        BackgroundColor="White"
+                        TextColor="#292522" />
+
+            <Label Text="Ora programării"
+                   TextColor="#292522" />
+
+            <TimePicker x:Name="AppointmentTimePicker"
+                        Format="HH:mm"
+                        BackgroundColor="White"
+                        TextColor="#292522" />
+
+            <Label Text="Status"
+                   TextColor="#292522" />
+
+            <Picker x:Name="StatusPicker"
+                    Title="Selectează statusul"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Observații"
+                   TextColor="#292522" />
+
+            <Editor x:Name="NotesEditor"
+                    Placeholder="Introdu observațiile"
+                    HeightRequest="100"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Button Text="Salvează"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnSaveClicked" />
+
+            <Button Text="Anulează"
+                    BackgroundColor="Transparent"
+                    TextColor="#292522"
+                    Clicked="OnCancelClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
