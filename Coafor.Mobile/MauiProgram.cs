@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using System.Net.Http;
+using Coafor.Mobile.Services;
 
 namespace Coafor.Mobile
 {
@@ -16,8 +18,12 @@ namespace Coafor.Mobile
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
+
+            builder.Services.AddSingleton<HttpClient>();
+            builder.Services.AddSingleton<ApiService>();
+            builder.Services.AddSingleton<AuthService>();
 
             return builder.Build();
         }
