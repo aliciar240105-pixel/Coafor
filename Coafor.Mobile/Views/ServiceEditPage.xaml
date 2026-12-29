@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.ServiceEditPage"
+             Title="Date serviciu"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label x:Name="TitleLabel"
+                   Text="Adaugă serviciu"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#292522" />
+
+            <Label Text="Nume serviciu"
+                   TextColor="#292522" />
+
+            <Entry x:Name="NameEntry"
+                   Placeholder="Introdu numele serviciului"
+                   MaxLength="50"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Label Text="Descriere"
+                   TextColor="#292522" />
+
+            <Editor x:Name="DescriptionEditor"
+                    Placeholder="Introdu descrierea"
+                    HeightRequest="100"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Preț (lei)"
+                   TextColor="#292522" />
+
+            <Entry x:Name="PriceEntry"
+                   Placeholder="Introdu prețul"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Label Text="Durată (minute)"
+                   TextColor="#292522" />
+
+            <Entry x:Name="DurationEntry"
+                   Placeholder="Introdu durata"
+                   Keyboard="Numeric"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Label Text="Categorie"
+                   TextColor="#292522" />
+
+            <Picker x:Name="CategoryPicker"
+                    Title="Selectează categoria"
+                    ItemDisplayBinding="{Binding Name}"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Button Text="Salvează"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnSaveClicked" />
+
+            <Button Text="Anulează"
+                    BackgroundColor="Transparent"
+                    TextColor="#292522"
+                    Clicked="OnCancelClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
