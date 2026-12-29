@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.ReviewEditPage"
+             Title="Date recenzie"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label x:Name="TitleLabel"
+                   Text="Adaugă recenzie"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#292522" />
+
+            <Label Text="Programare"
+                   TextColor="#292522" />
+
+            <Picker x:Name="AppointmentPicker"
+                    Title="Selectează programarea"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Evaluare"
+                   TextColor="#292522" />
+
+            <Picker x:Name="RatingPicker"
+                    Title="Selectează evaluarea (1-5)"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Comentariu"
+                   TextColor="#292522" />
+
+            <Editor x:Name="CommentEditor"
+                    Placeholder="Scrie recenzia ta"
+                    MaxLength="500"
+                    HeightRequest="150"
+                    BackgroundColor="White"
+                    TextColor="#292522" />
+
+            <Label Text="Maximum 500 de caractere"
+                   FontSize="12"
+                   TextColor="#827C75" />
+
+            <Button Text="Salvează"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnSaveClicked" />
+
+            <Button Text="Anulează"
+                    BackgroundColor="Transparent"
+                    TextColor="#292522"
+                    Clicked="OnCancelClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
