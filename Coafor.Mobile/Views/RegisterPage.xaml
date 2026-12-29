@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.RegisterPage"
+             Title="Înregistrare"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30"
+                             Spacing="15"
+                             VerticalOptions="Center">
+
+            <Label Text="Maison Hair"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#292522"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Creează un cont"
+                   FontSize="22"
+                   TextColor="#292522"
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="FirstNameEntry"
+                   Placeholder="Prenume"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="LastNameEntry"
+                   Placeholder="Nume"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="PhoneEntry"
+                   Placeholder="Număr de telefon"
+                   Keyboard="Telephone"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="EmailEntry"
+                   Placeholder="Adresa de email"
+                   Keyboard="Email"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Parola"
+                   IsPassword="True"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="ConfirmPasswordEntry"
+                   Placeholder="Confirmă parola"
+                   IsPassword="True"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Button Text="Înregistrare"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnRegisterClicked" />
+
+            <Button Text="Înapoi la autentificare"
+                    BackgroundColor="Transparent"
+                    TextColor="#292522"
+                    Clicked="OnBackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

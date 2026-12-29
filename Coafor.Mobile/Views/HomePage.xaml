@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.HomePage"
+             Title="Acasă"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label Text="Maison Hair"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#292522"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Bine ai venit!"
+                   FontSize="22"
+                   TextColor="#292522"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,15" />
+
+            <Button x:Name="ClientsButton"
+                    Text="Clienți"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnClientsClicked" />
+
+            <Button x:Name="EmployeesButton"
+                    Text="Angajați"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnEmployeesClicked" />
+
+            <Button x:Name="CategoriesButton"
+                    Text="Categorii de servicii"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnCategoriesClicked" />
+
+            <Button Text="Servicii"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnServicesClicked" />
+
+            <Button Text="Programări"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnAppointmentsClicked" />
+
+            <Button Text="Recenzii"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnReviewsClicked" />
+
+            <Button Text="Deconectare"
+                    BackgroundColor="#292522"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Margin="0,20,0,0"
+                    Clicked="OnLogoutClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

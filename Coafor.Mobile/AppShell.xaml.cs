@@ -1,10 +1,16 @@
-﻿namespace Coafor.Mobile
+﻿using Coafor.Mobile.Views;
+
+namespace Coafor.Mobile
 {
     public partial class AppShell : Shell
     {
         public AppShell()
         {
             InitializeComponent();
+
+            Routing.RegisterRoute(
+                nameof(RegisterPage),
+                typeof(RegisterPage));
         }
     }
 }

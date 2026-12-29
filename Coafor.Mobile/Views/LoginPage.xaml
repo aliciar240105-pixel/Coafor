@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Coafor.Mobile.Views.LoginPage"
+             Title="Autentificare"
+             BackgroundColor="#F7F3ED">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30"
+                             Spacing="20"
+                             VerticalOptions="Center">
+
+            <Label Text="Maison Hair"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#292522"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Autentificare"
+                   FontSize="22"
+                   TextColor="#292522"
+                   HorizontalOptions="Center" />
+
+            <Entry x:Name="EmailEntry"
+                   Placeholder="Adresa de email"
+                   Keyboard="Email"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="Parola"
+                   IsPassword="True"
+                   BackgroundColor="White"
+                   TextColor="#292522" />
+
+            <Button Text="Autentificare"
+                    BackgroundColor="#A68A70"
+                    TextColor="White"
+                    CornerRadius="10"
+                    Clicked="OnLoginClicked" />
+
+            <Button Text="Creează un cont"
+                    BackgroundColor="Transparent"
+                    TextColor="#292522"
+                    Clicked="OnRegisterClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
