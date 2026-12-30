@@ -14,7 +14,8 @@
                    FontAttributes="Bold"
                    TextColor="#292522" />
 
-            <Label Text="Prenume" TextColor="#292522" />
+            <Label Text="Prenume"
+                   TextColor="#292522" />
 
             <Entry x:Name="FirstNameEntry"
                    Placeholder="Introdu prenumele"
@@ -22,7 +23,8 @@
                    BackgroundColor="White"
                    TextColor="#292522" />
 
-            <Label Text="Nume" TextColor="#292522" />
+            <Label Text="Nume"
+                   TextColor="#292522" />
 
             <Entry x:Name="LastNameEntry"
                    Placeholder="Introdu numele"
@@ -30,14 +32,16 @@
                    BackgroundColor="White"
                    TextColor="#292522" />
 
-            <Label Text="Specializare" TextColor="#292522" />
+            <Label Text="Specializare"
+                   TextColor="#292522" />
 
             <Entry x:Name="SpecializationEntry"
                    Placeholder="Introdu specializarea"
                    BackgroundColor="White"
                    TextColor="#292522" />
 
-            <Label Text="Telefon" TextColor="#292522" />
+            <Label Text="Telefon"
+                   TextColor="#292522" />
 
             <Entry x:Name="PhoneEntry"
                    Placeholder="Introdu numărul de telefon"
@@ -48,7 +52,6 @@
             <Button Text="Salvează"
                     BackgroundColor="#A68A70"
                     TextColor="White"
-                    CornerRadius="10"
                     Clicked="OnSaveClicked" />
 
             <Button Text="Anulează"

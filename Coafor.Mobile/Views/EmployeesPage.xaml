@@ -19,7 +19,6 @@
                 Text="+ Adaugă angajat"
                 BackgroundColor="#A68A70"
                 TextColor="White"
-                CornerRadius="10"
                 Clicked="OnAddClicked" />
 
         <CollectionView Grid.Row="2"
@@ -37,24 +36,19 @@
 
                         <VerticalStackLayout Spacing="8">
 
-                            <Label FontSize="20"
+                            <Label Text="{Binding FirstName}"
+                                   FontSize="20"
                                    FontAttributes="Bold"
-                                   TextColor="#292522">
-
-                                <Label.FormattedText>
-                                    <FormattedString>
-                                        <Span Text="{Binding FirstName}" />
-                                        <Span Text=" " />
-                                        <Span Text="{Binding LastName}" />
-                                    </FormattedString>
-                                </Label.FormattedText>
-
-                            </Label>
-
-                            <Label Text="{Binding Specialization, StringFormat='Specializare: {0}'}"
                                    TextColor="#292522" />
 
-                            <Label Text="{Binding Phone, StringFormat='Telefon: {0}'}"
+                            <Label Text="{Binding LastName}"
+                                   FontSize="18"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding Specialization}"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding Phone}"
                                    TextColor="#292522" />
 
                             <Grid ColumnDefinitions="*,*"
