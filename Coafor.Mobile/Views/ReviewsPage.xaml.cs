@@ -40,11 +40,10 @@ namespace Coafor.Mobile.Views
                     .OrderByDescending(r => r.CreatedAt)
                     .ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca recenziile.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -84,11 +83,10 @@ namespace Coafor.Mobile.Views
 
                     await LoadReviewsAsync();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    await DisplayAlertAsync("Eroare",
-                        "Recenzia nu a putut fi ștearsă.",
-                        "OK");
+                    await DisplayAlertAsync(
+                        "Eroare", ex.Message, "OK");
                 }
             }
         }

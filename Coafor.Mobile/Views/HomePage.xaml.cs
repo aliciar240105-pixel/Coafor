@@ -10,51 +10,99 @@ namespace Coafor.Mobile.Views
             InitializeComponent();
         }
 
-        private async void OnClientsClicked(object sender, EventArgs e)
-        {
-            await OpenPageAsync("ClientsPage");
-        }
+        private AuthService AuthService =>
+            Handler!.MauiContext!.Services
+                .GetRequiredService<AuthService>();
 
-        private async void OnEmployeesClicked(object sender, EventArgs e)
+        protected override async void OnAppearing()
         {
-            await OpenPageAsync("EmployeesPage");
-        }
+            base.OnAppearing();
 
-        private async void OnCategoriesClicked(object sender, EventArgs e)
-        {
-            await OpenPageAsync("CategoriesPage");
-        }
-
-        private async void OnServicesClicked(object sender, EventArgs e)
-        {
-            await OpenPageAsync("ServicesPage");
-        }
-
-        private async void OnAppointmentsClicked(object sender, EventArgs e)
-        {
-            await OpenPageAsync("AppointmentsPage");
-        }
-
-        private async void OnReviewsClicked(object sender, EventArgs e)
-        {
-            await OpenPageAsync("ReviewsPage");
-        }
-
-        private async Task OpenPageAsync(string route)
-        {
             try
             {
-                await Shell.Current.GoToAsync(route);
+                if (!await AuthService.IsLoggedInAsync())
+                {
+                    await Shell.Current.GoToAsync("//LoginPage");
+                    return;
+                }
+
+                bool isAdmin = AuthService.IsAdministrator;
+
+                ClientsButton.IsVisible = true;
+
+                ClientsButton.Text = isAdmin
+                    ? "Clienți"
+                    : "Profilul meu";
+
+                EmployeesButton.IsVisible = isAdmin;
+                CategoriesButton.IsVisible = isAdmin;
             }
-            catch (ArgumentException)
+            catch
             {
-                await DisplayAlertAsync("Informare",
-                    "Această secțiune este în curs de implementare.",
-                    "OK");
+                AuthService.Logout();
+
+                await Shell.Current.GoToAsync("//LoginPage");
             }
         }
 
-        private async void OnLogoutClicked(object sender, EventArgs e)
+        private async Task OpenPageAsync(
+            string route, bool adminOnly = false)
+        {
+            if (!await AuthService.IsLoggedInAsync())
+            {
+                await Shell.Current.GoToAsync("//LoginPage");
+                return;
+            }
+
+            if (adminOnly && !AuthService.IsAdministrator)
+            {
+                await DisplayAlertAsync("Acces interzis",
+                    "Nu ai permisiunea necesară.",
+                    "OK");
+                return;
+            }
+
+            await Shell.Current.GoToAsync(route);
+        }
+
+        private async void OnClientsClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(ClientsPage));
+        }
+
+        private async void OnEmployeesClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(EmployeesPage), true);
+        }
+
+        private async void OnCategoriesClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(CategoriesPage), true);
+        }
+
+        private async void OnServicesClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(ServicesPage));
+        }
+
+        private async void OnAppointmentsClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(AppointmentsPage));
+        }
+
+        private async void OnReviewsClicked(
+            object sender, EventArgs e)
+        {
+            await OpenPageAsync(nameof(ReviewsPage));
+        }
+
+        private async void OnLogoutClicked(
+            object sender, EventArgs e)
         {
             bool confirm = await DisplayAlertAsync(
                 "Deconectare",
@@ -62,15 +110,12 @@ namespace Coafor.Mobile.Views
                 "Da",
                 "Nu");
 
-            if (confirm)
-            {
-                var authService = Handler!.MauiContext!
-                    .Services.GetRequiredService<AuthService>();
+            if (!confirm)
+                return;
 
-                authService.Logout();
+            AuthService.Logout();
 
-                await Shell.Current.GoToAsync("//LoginPage");
-            }
+            await Shell.Current.GoToAsync("//LoginPage");
         }
     }
 }

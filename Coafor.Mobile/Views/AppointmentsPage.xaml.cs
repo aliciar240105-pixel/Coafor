@@ -40,11 +40,10 @@ namespace Coafor.Mobile.Views
                     .OrderBy(a => a.AppointmentDate)
                     .ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca programările.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -84,11 +83,10 @@ namespace Coafor.Mobile.Views
 
                     await LoadAppointmentsAsync();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    await DisplayAlertAsync("Eroare",
-                        "Programarea nu a putut fi ștearsă.",
-                        "OK");
+                    await DisplayAlertAsync(
+                        "Eroare", ex.Message, "OK");
                 }
             }
         }

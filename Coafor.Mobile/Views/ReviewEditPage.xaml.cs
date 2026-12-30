@@ -86,11 +86,10 @@ namespace Coafor.Mobile.Views
                         "OK");
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca programările.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -154,11 +153,10 @@ namespace Coafor.Mobile.Views
 
                 await Navigation.PopAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Recenzia nu a putut fi salvată.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 

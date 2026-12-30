@@ -20,18 +20,12 @@
                 Text="+ Adaugă serviciu"
                 BackgroundColor="#A68A70"
                 TextColor="White"
-                CornerRadius="10"
+                IsVisible="False"
                 Clicked="OnAddClicked" />
 
         <CollectionView Grid.Row="2"
                         x:Name="ServicesCollectionView"
                         SelectionMode="None">
-
-            <CollectionView.EmptyView>
-                <Label Text="Nu există servicii de afișat."
-                       TextColor="#292522"
-                       HorizontalOptions="Center" />
-            </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Service">
@@ -53,14 +47,14 @@
                                    TextColor="#292522" />
 
                             <Label Text="{Binding Price, StringFormat='Preț: {0:F2} lei'}"
-                                   FontAttributes="Bold"
                                    TextColor="#292522" />
 
                             <Label Text="{Binding DurationMinutes, StringFormat='Durată: {0} minute'}"
                                    TextColor="#292522" />
 
                             <Grid ColumnDefinitions="*,*"
-                                  ColumnSpacing="10">
+                                  ColumnSpacing="10"
+                                  IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdministrator, x:DataType={x:Null}}">
 
                                 <Button Text="Modifică"
                                         BackgroundColor="#A68A70"

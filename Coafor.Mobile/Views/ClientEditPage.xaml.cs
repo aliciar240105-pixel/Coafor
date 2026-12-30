@@ -94,11 +94,10 @@ namespace Coafor.Mobile.Views
 
                 await Navigation.PopAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Datele clientului nu au putut fi salvate.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 

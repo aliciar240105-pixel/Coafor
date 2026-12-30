@@ -35,11 +35,10 @@ namespace Coafor.Mobile.Views
                     .ThenBy(e => e.FirstName)
                     .ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca angajații.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -79,11 +78,10 @@ namespace Coafor.Mobile.Views
 
                     await LoadEmployeesAsync();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    await DisplayAlertAsync("Eroare",
-                        "Angajatul nu a putut fi șters.",
-                        "OK");
+                    await DisplayAlertAsync(
+                        "Eroare", ex.Message, "OK");
                 }
             }
         }

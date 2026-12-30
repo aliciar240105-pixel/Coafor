@@ -34,11 +34,10 @@ namespace Coafor.Mobile.Views
                     .OrderBy(c => c.Name)
                     .ToList();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca categoriile.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -78,11 +77,10 @@ namespace Coafor.Mobile.Views
 
                     await LoadCategoriesAsync();
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    await DisplayAlertAsync("Eroare",
-                        "Categoria nu a putut fi ștearsă.",
-                        "OK");
+                    await DisplayAlertAsync(
+                        "Eroare", ex.Message, "OK");
                 }
             }
         }

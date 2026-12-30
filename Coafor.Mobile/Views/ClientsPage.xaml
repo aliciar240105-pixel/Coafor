@@ -10,7 +10,8 @@
           RowDefinitions="Auto,Auto,*"
           RowSpacing="15">
 
-        <Label Text="Clienți"
+        <Label x:Name="TitleLabel"
+               Text="Clienți"
                FontSize="28"
                FontAttributes="Bold"
                TextColor="#292522" />
@@ -20,18 +21,12 @@
                 Text="+ Adaugă client"
                 BackgroundColor="#A68A70"
                 TextColor="White"
-                CornerRadius="10"
+                IsVisible="False"
                 Clicked="OnAddClicked" />
 
         <CollectionView Grid.Row="2"
                         x:Name="ClientsCollectionView"
                         SelectionMode="None">
-
-            <CollectionView.EmptyView>
-                <Label Text="Nu există clienți de afișat."
-                       TextColor="#292522"
-                       HorizontalOptions="Center" />
-            </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Client">
@@ -44,17 +39,14 @@
 
                         <VerticalStackLayout Spacing="8">
 
-                            <HorizontalStackLayout Spacing="5">
-                                <Label Text="{Binding FirstName}"
-                                       FontAttributes="Bold"
-                                       FontSize="18"
-                                       TextColor="#292522" />
+                            <Label Text="{Binding FirstName}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#292522" />
 
-                                <Label Text="{Binding LastName}"
-                                       FontAttributes="Bold"
-                                       FontSize="18"
-                                       TextColor="#292522" />
-                            </HorizontalStackLayout>
+                            <Label Text="{Binding LastName}"
+                                   FontSize="18"
+                                   TextColor="#292522" />
 
                             <Label Text="{Binding Phone}"
                                    TextColor="#292522" />
@@ -75,6 +67,7 @@
                                         Text="Șterge"
                                         BackgroundColor="#A64B4B"
                                         TextColor="White"
+                                        IsVisible="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.IsAdministrator, x:DataType={x:Null}}"
                                         CommandParameter="{Binding .}"
                                         Clicked="OnDeleteClicked" />
 

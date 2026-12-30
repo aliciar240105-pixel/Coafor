@@ -57,11 +57,10 @@ namespace Coafor.Mobile.Views
                     .FirstOrDefault(c =>
                         c.ID == _service.ServiceCategoryID);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Nu s-au putut încărca categoriile.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
@@ -137,11 +136,10 @@ namespace Coafor.Mobile.Views
 
                 await Navigation.PopAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                await DisplayAlertAsync("Eroare",
-                    "Serviciul nu a putut fi salvat.",
-                    "OK");
+                await DisplayAlertAsync(
+                    "Eroare", ex.Message, "OK");
             }
         }
 
