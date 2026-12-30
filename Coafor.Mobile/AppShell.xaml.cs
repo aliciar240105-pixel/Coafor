@@ -23,6 +23,18 @@ namespace Coafor.Mobile
             Routing.RegisterRoute(
                 nameof(AppointmentsPage),
                 typeof(AppointmentsPage));
+
+            Routing.RegisterRoute(
+                nameof(ReviewsPage),
+                typeof(ReviewsPage));
+
+            Routing.RegisterRoute(
+                nameof(EmployeesPage),
+                typeof(EmployeesPage));
+
+            Routing.RegisterRoute(
+                nameof(CategoriesPage),
+                typeof(CategoriesPage));
         }
     }
 }
