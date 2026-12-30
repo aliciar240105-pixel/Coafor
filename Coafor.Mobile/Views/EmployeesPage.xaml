@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Coafor.Mobile.Models"
+             x:Class="Coafor.Mobile.Views.EmployeesPage"
+             Title="Angajați"
+             BackgroundColor="#F7F3ED">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,*"
+          RowSpacing="15">
+
+        <Label Text="Angajați"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="#292522" />
+
+        <Button Grid.Row="1"
+                Text="+ Adaugă angajat"
+                BackgroundColor="#A68A70"
+                TextColor="White"
+                CornerRadius="10"
+                Clicked="OnAddClicked" />
+
+        <CollectionView Grid.Row="2"
+                        x:Name="EmployeesCollectionView"
+                        SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Employee">
+
+                    <Border BackgroundColor="White"
+                            Stroke="#E5DDD4"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="15"
+                            Margin="0,5">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label FontSize="20"
+                                   FontAttributes="Bold"
+                                   TextColor="#292522">
+
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding FirstName}" />
+                                        <Span Text=" " />
+                                        <Span Text="{Binding LastName}" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+
+                            </Label>
+
+                            <Label Text="{Binding Specialization, StringFormat='Specializare: {0}'}"
+                                   TextColor="#292522" />
+
+                            <Label Text="{Binding Phone, StringFormat='Telefon: {0}'}"
+                                   TextColor="#292522" />
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="10">
+
+                                <Button Text="Modifică"
+                                        BackgroundColor="#A68A70"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnEditClicked" />
+
+                                <Button Grid.Column="1"
+                                        Text="Șterge"
+                                        BackgroundColor="#A64B4B"
+                                        TextColor="White"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="OnDeleteClicked" />
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
